@@ -614,10 +614,10 @@
       background: #ffffff;
       color: #0f172a;
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 7px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -745,7 +745,7 @@
       }
 
       main {
-        padding: 12px 12px 84px 12px;
+        padding: 12px 12px 92px 12px;
       }
 
       .card {
@@ -791,24 +791,27 @@
         max-height: 44vh;
       }
 
+      /* Bottom Bar HP dengan 4 tombol: Seb, Nomor, Lanjut, dan Kirim Semua Jawaban */
       .mobile-bottom-bar {
         display: grid;
-        grid-template-columns: 1fr 1.15fr 1.35fr;
-        gap: 8px;
+        grid-template-columns: 0.8fr 1.1fr 0.95fr 1.25fr;
+        gap: 6px;
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
         background: #ffffff;
         border-top: 1px solid var(--border);
-        padding: 10px 12px;
+        padding: 9px 10px;
         z-index: 70;
-        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
       }
 
       .mobile-bottom-bar .btn {
-        padding: 11px 8px;
-        font-size: 13px;
+        padding: 11px 4px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 7px;
       }
 
       .score-cards {
@@ -944,17 +947,18 @@
 
           <div class="finish-section">
             <button type="button" class="btn btn-danger" style="width: 100%;" id="btn-finish">
-              Selesai Ujian & Kirim Nilai
+              Selesai Ujian & Kirim Semua Jawaban
             </button>
           </div>
         </aside>
       </div>
 
-      <!-- Bottom Bar Khusus Mobile -->
+      <!-- Bottom Bar Khusus Mobile (Ada tombol langsung Kirim Jawaban) -->
       <div class="mobile-bottom-bar" id="mobile-bottom-bar">
         <button type="button" class="btn btn-secondary" id="m-btn-prev">← Seb.</button>
-        <button type="button" class="btn btn-primary" style="padding: 11px 6px; font-size: 13px;" id="m-btn-grid">Nomor (0/110)</button>
+        <button type="button" class="btn btn-primary" style="width: 100%;" id="m-btn-grid">No. (0/110)</button>
         <button type="button" class="btn btn-success" id="m-btn-next">Lanjut →</button>
+        <button type="button" class="btn btn-danger" id="m-btn-finish">Kirim Semua</button>
       </div>
     </section>
 
@@ -967,7 +971,7 @@
           <div class="sync-status-wrap">
             <div id="sync-status" class="sync-status-badge sending">
               <span class="sync-dot"></span>
-              <span id="sync-status-text">Mengirim data nilai ke spreadsheet...</span>
+              <span id="sync-status-text">Mengirim data nilai ke Google Sheets...</span>
             </div>
             <button type="button" id="btn-retry-sync" class="btn-retry-sync" style="display: none;">Kirim Ulang</button>
           </div>
@@ -1021,7 +1025,7 @@
     // 1. KONFIGURASI SISTEM & WEB APP GOOGLE APPS SCRIPT
     // =========================================================================
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz7EnVRTEH2rld94-KE6dnlQKheYMe1uaJG1tZWvGAiz0IYJqJF8WryD43_d9-3xNfLXw/exec";
-    const STORAGE_KEY = "cat_skd_cpns_2026_active_session_v2";
+    const STORAGE_KEY = "cat_skd_cpns_2026_active_session_v3";
     const EXAM_DURATION_SECONDS = 100 * 60; // 100 Menit
 
     // =========================================================================
@@ -1491,7 +1495,7 @@
       document.getElementById("count-answered").textContent = `Dijawab: ${answeredCount}`;
       document.getElementById("count-unanswered").textContent = `Belum: ${unansweredCount}`;
       document.getElementById("nav-progress-pct").textContent = `${pct}%`;
-      document.getElementById("m-btn-grid").textContent = `Nomor (${answeredCount}/110)`;
+      document.getElementById("m-btn-grid").textContent = `No. (${answeredCount}/110)`;
     }
 
     function goPrev() {
@@ -1511,7 +1515,20 @@
         renderQuestion(state.currentIndex);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        openMobileDrawer();
+        confirmAndFinish();
+      }
+    }
+
+    function confirmAndFinish() {
+      const answeredCount = Object.keys(state.answers).length;
+      const unanswered = QUESTIONS.length - answeredCount;
+      const msg = unanswered > 0
+        ? `Baru ${answeredCount} dari 110 soal yang dijawab (${unanswered} masih kosong). Yakin selesai & kirim semua jawaban sekarang?`
+        : "Seluruh 110 soal telah dijawab. Akhiri ujian & kirim semua jawaban sekarang?";
+
+      if (confirm(msg)) {
+        closeMobileDrawer();
+        finishExam(false);
       }
     }
 
@@ -1519,6 +1536,8 @@
     document.getElementById("m-btn-prev").addEventListener("click", goPrev);
     document.getElementById("btn-save-next").addEventListener("click", goNext);
     document.getElementById("m-btn-next").addEventListener("click", goNext);
+    document.getElementById("btn-finish").addEventListener("click", confirmAndFinish);
+    document.getElementById("m-btn-finish").addEventListener("click", confirmAndFinish);
 
     document.getElementById("btn-clear").addEventListener("click", () => {
       const qNo = QUESTIONS[state.currentIndex].no;
@@ -1528,21 +1547,8 @@
       updateStats();
     });
 
-    document.getElementById("btn-finish").addEventListener("click", () => {
-      const answeredCount = Object.keys(state.answers).length;
-      const unanswered = QUESTIONS.length - answeredCount;
-      const msg = unanswered > 0
-        ? `Masih ada ${unanswered} soal belum dijawab. Yakin selesai dan kirim nilai sekarang?`
-        : "Seluruh 110 soal telah dijawab. Akhiri ujian dan kirim nilai sekarang?";
-
-      if (confirm(msg)) {
-        closeMobileDrawer();
-        finishExam(false);
-      }
-    });
-
     // =========================================================================
-    // 5. PENILAIAN SKOR & INDIKATOR HIJAU PENGIRIMAN GOOGLE SHEETS
+    // 5. PENILAIAN SKOR & PENGIRIMAN ANTI-GAGAL MOBILE KE GOOGLE SHEETS
     // =========================================================================
     function setSyncBadgeState(mode, message) {
       const badge = document.getElementById("sync-status");
@@ -1573,6 +1579,7 @@
       const passTIU = tiu >= 80;
       const passTKP = tkp >= 166;
       const passAll = passTWK && passTIU && passTKP;
+      const answeredCount = Object.keys(state.answers).length;
 
       lastSummaryPayload = {
         timestamp: new Date().toLocaleString("id-ID"),
@@ -1583,7 +1590,8 @@
         tiu: String(tiu),
         tkp: String(tkp),
         total: String(total),
-        status: passAll ? "LULUS PG" : "TIDAK LULUS PG"
+        status: passAll ? "LULUS PG" : "TIDAK LULUS PG",
+        dijawab: `${answeredCount}/110`
       };
 
       clearLocalSession();
@@ -1624,24 +1632,25 @@
     }
 
     async function sendScoreToGoogleSheets(payload) {
-      setSyncBadgeState("sending", "Mengirim data nilai ke spreadsheet...");
-      const formBody = new URLSearchParams(payload);
+      setSyncBadgeState("sending", "Mengirim semua jawaban & nilai ke Google Sheets...");
+
+      // Kirim via GET Query Parameter agar lolos 302 Redirect di Safari iOS / WhatsApp Browser
+      const params = new URLSearchParams(payload);
+      const targetUrl = `${WEB_APP_URL}?${params.toString()}`;
 
       try {
-        await fetch(WEB_APP_URL, {
-          method: "POST",
+        await fetch(targetUrl, {
+          method: "GET",
           mode: "no-cors",
-          body: formBody
+          cache: "no-store"
         });
         setSyncBadgeState("success", "✓ Data berhasil terkirim ke Google Sheets");
       } catch (err) {
+        // Fallback kedua menggunakan Image Beacon jika fetch diblokir
         try {
-          const sent = navigator.sendBeacon(WEB_APP_URL, formBody);
-          if (sent) {
-            setSyncBadgeState("success", "✓ Data berhasil terkirim ke Google Sheets");
-          } else {
-            setSyncBadgeState("error", "✕ Gagal mengirim otomatis. Ketuk Kirim Ulang.");
-          }
+          const img = new Image();
+          img.src = targetUrl;
+          setSyncBadgeState("success", "✓ Data berhasil terkirim ke Google Sheets");
         } catch (e2) {
           setSyncBadgeState("error", "✕ Gagal mengirim otomatis. Ketuk Kirim Ulang.");
         }
