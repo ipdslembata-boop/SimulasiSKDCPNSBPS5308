@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CAT BKN — Simulasi Tryout SKD CPNS 2026</title>
   <style>
     :root {
@@ -19,7 +19,6 @@
       --red: #dc2626;
       --red-bg: #fee2e2;
       --amber: #d97706;
-      --amber-bg: #fef3c7;
     }
 
     * {
@@ -27,6 +26,7 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -42,65 +42,78 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #ffffff;
-      padding: 14px 24px;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand-badge {
       background: #ffffff;
       color: var(--primary-dark);
       font-weight: 800;
-      padding: 6px 10px;
+      padding: 5px 8px;
       border-radius: 6px;
-      font-size: 14px;
+      font-size: 12px;
       letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      min-width: 0;
     }
 
     .brand-title h1 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-title p {
-      font-size: 12px;
+      font-size: 11px;
       color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-status {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .autosave-pill {
       display: none;
       align-items: center;
-      gap: 6px;
-      background: rgba(22, 163, 74, 0.2);
+      gap: 5px;
+      background: rgba(22, 163, 74, 0.22);
       border: 1px solid rgba(134, 239, 172, 0.45);
       color: #bbf7d0;
-      padding: 5px 11px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
     }
 
     .autosave-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       background: #4ade80;
       border-radius: 50%;
     }
@@ -109,12 +122,11 @@
       display: none;
       background: #ffffff;
       color: var(--primary-dark);
-      padding: 6px 14px;
-      border-radius: 8px;
+      padding: 5px 11px;
+      border-radius: 7px;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 15px;
       font-variant-numeric: tabular-nums;
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
     }
 
     .timer-box.warning {
@@ -128,13 +140,12 @@
       50% { opacity: 0.82; }
     }
 
-    /* Container */
     main {
       flex: 1;
       width: 100%;
-      max-width: 1320px;
+      max-width: 1300px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 16px;
     }
 
     .card {
@@ -142,92 +153,89 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      padding: 24px;
+      padding: 20px;
     }
 
     /* Layar Login / Mulai */
     #start-screen {
-      max-width: 580px;
-      margin: 28px auto;
+      max-width: 560px;
+      margin: 12px auto;
     }
 
     .start-header {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .start-header h2 {
-      font-size: 20px;
+      font-size: 19px;
       color: var(--primary-dark);
       margin-bottom: 4px;
     }
 
     .start-header p {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
     }
 
     .pg-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
     .pg-item {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px;
+      padding: 9px 6px;
       text-align: center;
     }
 
     .pg-item span {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--muted);
-      text-transform: uppercase;
     }
 
     .pg-item strong {
       display: block;
-      font-size: 16px;
+      font-size: 15px;
       color: var(--primary);
-      margin-top: 2px;
+      margin: 2px 0;
     }
 
     .pg-item small {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
+      display: block;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text);
     }
 
-    .form-group input,
-    .form-group select {
+    .form-group input {
       width: 100%;
-      padding: 11px 13px;
+      padding: 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 16px; /* Mencegah auto-zoom di iOS/Android */
       outline: none;
-      transition: border-color 0.15s;
     }
 
-    .form-group input:focus,
-    .form-group select:focus {
+    .form-group input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(29, 111, 165, 0.12);
     }
@@ -235,16 +243,16 @@
     .rules-box {
       background: #f8fafc;
       border-left: 4px solid var(--accent);
-      padding: 12px 14px;
+      padding: 12px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #334155;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .rules-box ul {
       padding-left: 18px;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .rules-box li {
@@ -255,14 +263,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
+      gap: 6px;
+      padding: 11px 16px;
       border-radius: 8px;
       font-size: 14px;
       font-weight: 600;
       border: none;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background 0.15s;
     }
 
     .btn-primary {
@@ -273,36 +281,13 @@
       padding: 13px;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
-    .btn-success {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .btn-success:hover {
-      background: #15803d;
-    }
-
-    .btn-danger {
-      background: var(--red);
-      color: #ffffff;
-    }
-
-    .btn-danger:hover {
-      background: #b91c1c;
-    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-success { background: var(--green); color: #ffffff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--red); color: #ffffff; }
+    .btn-danger:hover { background: #b91c1c; }
 
     /* Layar Ujian CAT */
     #exam-screen {
@@ -313,20 +298,20 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 18px;
-      margin-bottom: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
     }
 
     .participant-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      font-size: 13.5px;
+      gap: 12px;
+      font-size: 12.5px;
     }
 
     .participant-meta span strong {
@@ -335,49 +320,45 @@
 
     .stat-pills {
       display: flex;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 600;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .pill-answered {
       background: var(--green-bg);
       color: #166534;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
     .pill-unanswered {
       background: var(--red-bg);
       color: #991b1b;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
     .exam-layout {
       display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 18px;
+      grid-template-columns: 1fr 330px;
+      gap: 16px;
       align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .exam-layout {
-        grid-template-columns: 1fr;
-      }
     }
 
     .question-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .q-number-badge {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--primary-dark);
     }
@@ -385,16 +366,16 @@
     .q-category-badge {
       background: #e0f2fe;
       color: #0369a1;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
     }
 
     .question-text {
-      font-size: 15.5px;
+      font-size: 15px;
       color: #0f172a;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       white-space: pre-line;
     }
 
@@ -402,9 +383,15 @@
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 18px;
+      padding: 12px;
+      margin-bottom: 16px;
       text-align: center;
+      overflow-x: auto;
+    }
+
+    .figural-box svg {
+      max-width: 100%;
+      height: auto;
     }
 
     .options-list {
@@ -416,18 +403,12 @@
     .option-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 11px;
+      padding: 12px;
       border: 1.5px solid var(--border);
       border-radius: 9px;
       cursor: pointer;
-      transition: all 0.12s;
       background: #ffffff;
-    }
-
-    .option-item:hover {
-      border-color: var(--accent);
-      background: #f8fafc;
     }
 
     .option-item.selected {
@@ -447,7 +428,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
     }
 
     .option-item.selected .option-letter {
@@ -463,18 +443,17 @@
 
     .question-footer {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-top: 24px;
-      padding-top: 16px;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     .nav-btns {
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
 
     /* Panel Navigasi Nomor 1-110 */
@@ -482,7 +461,7 @@
       font-size: 14px;
       font-weight: 700;
       color: var(--primary-dark);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -493,7 +472,7 @@
       gap: 12px;
       font-size: 11.5px;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .legend span {
@@ -516,21 +495,20 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      max-height: 430px;
+      max-height: 410px;
       overflow-y: auto;
-      padding-right: 4px;
+      padding: 2px;
     }
 
     .num-btn {
-      padding: 7px 0;
+      padding: 8px 0;
       font-size: 12.5px;
       font-weight: 700;
       border-radius: 6px;
-      border: 1.5px solid transparent;
+      border: none;
       cursor: pointer;
       color: #ffffff;
       background: var(--red);
-      transition: transform 0.1s;
     }
 
     .num-btn.answered {
@@ -543,9 +521,18 @@
     }
 
     .finish-section {
-      margin-top: 16px;
-      padding-top: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
+    }
+
+    /* Mobile Bottom Quick Bar & Drawer */
+    .mobile-bottom-bar {
+      display: none;
+    }
+
+    .drawer-backdrop {
+      display: none;
     }
 
     /* Layar Hasil & Pembahasan */
@@ -555,13 +542,13 @@
 
     .result-banner {
       border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .result-banner.pass {
@@ -578,53 +565,46 @@
 
     .sync-status-badge {
       display: inline-block;
-      margin-top: 6px;
-      font-size: 12.5px;
+      margin-top: 8px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.85);
       color: #0f172a;
     }
 
     .score-cards {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 768px) {
-      .score-cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
     .score-card {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
+      padding: 14px 10px;
       text-align: center;
     }
 
     .score-card h4 {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--muted);
-      text-transform: uppercase;
     }
 
     .score-card .big-num {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--primary-dark);
       margin: 4px 0;
     }
 
     .score-card .pg-status {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 4px;
       display: inline-block;
     }
@@ -637,22 +617,22 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .filter-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .tab-btn {
-      padding: 7px 14px;
+      padding: 6px 11px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: #ffffff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -666,28 +646,129 @@
     .review-item {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
       background: #ffffff;
     }
 
     .review-meta {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      font-size: 12.5px;
+      gap: 6px;
+      font-size: 12px;
       font-weight: 700;
       margin-bottom: 8px;
       color: var(--primary);
     }
 
     .explanation-box {
-      margin-top: 12px;
+      margin-top: 10px;
       background: #f8fafc;
       border-left: 3.5px solid var(--primary);
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 6px;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #334155;
+    }
+
+    /* =========================================================================
+       RESPONSIVE KHUSUS LAYAR HP (MOBILE <= 860px)
+       ========================================================================= */
+    @media (max-width: 860px) {
+      header {
+        padding: 10px 12px;
+      }
+
+      .brand-title h1 {
+        font-size: 13.5px;
+      }
+
+      .brand-title p {
+        display: none;
+      }
+
+      .autosave-pill span:last-child {
+        display: none; /* Tampilkan titik hijau hemat ruang di HP */
+      }
+
+      .timer-box {
+        font-size: 14px;
+        padding: 4px 9px;
+      }
+
+      main {
+        padding: 12px 12px 84px 12px; /* Ruang untuk bottom bar melayang */
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .question-footer {
+        display: none; /* Digantikan bottom bar melayang yang lebih mudah dijangkau jempol */
+      }
+
+      /* Panel Nomor Soal menjadi Bottom Sheet Drawer di HP */
+      .nav-aside {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        border-radius: 18px 18px 0 0;
+        max-height: 78vh;
+        overflow-y: auto;
+        transform: translateY(105%);
+        transition: transform 0.25s ease;
+        box-shadow: 0 -8px 25px rgba(15, 23, 42, 0.22);
+      }
+
+      .nav-aside.open {
+        transform: translateY(0);
+      }
+
+      .drawer-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 85;
+      }
+
+      .number-grid {
+        grid-template-columns: repeat(6, 1fr);
+        max-height: 44vh;
+      }
+
+      /* Bottom Bar Jempol di HP */
+      .mobile-bottom-bar {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr 1.35fr;
+        gap: 8px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #ffffff;
+        border-top: 1px solid var(--border);
+        padding: 10px 12px;
+        z-index: 70;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+      }
+
+      .mobile-bottom-bar .btn {
+        padding: 11px 8px;
+        font-size: 13px;
+      }
+
+      .score-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   </style>
 </head>
@@ -697,12 +778,12 @@
     <div class="brand">
       <div class="brand-badge">CAT BKN</div>
       <div class="brand-title">
-        <h1>Simulasi Tryout SKD CPNS 2026</h1>
-        <p>Seleksi Kompetensi Dasar — 110 Soal • 100 Menit</p>
+        <h1>Tryout SKD CPNS 2026</h1>
+        <p>110 Soal • 100 Menit</p>
       </div>
     </div>
     <div class="header-status">
-      <div class="autosave-pill" id="autosave-indicator" title="Progres tersimpan otomatis di perangkat ini">
+      <div class="autosave-pill" id="autosave-indicator" title="Tersimpan otomatis di perangkat">
         <span class="autosave-dot"></span>
         <span>Tersimpan Lokal</span>
       </div>
@@ -715,31 +796,31 @@
     <section id="start-screen" class="card">
       <div class="start-header">
         <h2>Registrasi Peserta Ujian</h2>
-        <p>Lengkapi identitas Anda untuk memulai simulasi Computer Assisted Test (CAT) SKD CPNS 2026.</p>
+        <p>Lengkapi identitas Anda untuk memulai simulasi CAT SKD CPNS 2026.</p>
       </div>
 
       <div class="pg-grid">
         <div class="pg-item">
-          <span>TWK (No. 1–30)</span>
+          <span>TWK (1–30)</span>
           <strong>PG: 65</strong>
-          <small>Benar +5, Salah 0</small>
+          <small>Benar +5</small>
         </div>
         <div class="pg-item">
-          <span>TIU (No. 31–65)</span>
+          <span>TIU (31–65)</span>
           <strong>PG: 80</strong>
-          <small>Benar +5, Salah 0</small>
+          <small>Benar +5</small>
         </div>
         <div class="pg-item">
-          <span>TKP (No. 66–110)</span>
+          <span>TKP (66–110)</span>
           <strong>PG: 166</strong>
-          <small>Skala Poin 1 – 5</small>
+          <small>Skala 1 – 5</small>
         </div>
       </div>
 
       <form id="start-form">
         <div class="form-group">
           <label for="participant-name">Nama Lengkap Peserta *</label>
-          <input type="text" id="participant-name" placeholder="Contoh: Uning Sari" required />
+          <input type="text" id="participant-name" placeholder="Masukkan nama lengkap Anda" required />
         </div>
         <div class="form-group">
           <label for="participant-id">Nomor Peserta / NIK (Opsional)</label>
@@ -747,15 +828,15 @@
         </div>
         <div class="form-group">
           <label for="participant-formasi">Formasi / Jabatan Tujuan</label>
-          <input type="text" id="participant-formasi" placeholder="Contoh: Pranata Komputer / Statistisi Ahli Pertama" />
+          <input type="text" id="participant-formasi" placeholder="Contoh: Statistisi / Pranata Komputer" />
         </div>
 
         <div class="rules-box">
-          <strong>Ketentuan Pelaksanaan Simulasi:</strong>
+          <strong>Ketentuan Pelaksanaan:</strong>
           <ul>
-            <li>Jumlah soal keseluruhan <strong>110 butir</strong> dengan waktu pengerjaan <strong>100 menit</strong>.</li>
-            <li>Kotak nomor <strong>Hijau</strong> menandakan soal sudah dijawab, sedangkan <strong>Merah</strong> belum dijawab.</li>
-            <li>Jawaban dan sisa waktu otomatis tersimpan di browser Anda sehingga aman jika halaman tidak sengaja di-<em>refresh</em>.</li>
+            <li>Total <strong>110 soal</strong> dengan waktu pengerjaan <strong>100 menit</strong>.</li>
+            <li>Kotak nomor <strong>Hijau</strong> = Sudah dijawab, <strong>Merah</strong> = Belum dijawab.</li>
+            <li>Jawaban dan sisa waktu otomatis tersimpan di HP/browser Anda jika halaman ter-<em>refresh</em>.</li>
           </ul>
         </div>
 
@@ -768,7 +849,6 @@
       <div class="participant-bar">
         <div class="participant-meta">
           <span>Peserta: <strong id="disp-name">-</strong></span>
-          <span>No. Peserta: <strong id="disp-id">-</strong></span>
           <span>Formasi: <strong id="disp-formasi">-</strong></span>
         </div>
         <div class="stat-pills">
@@ -790,23 +870,28 @@
 
           <div class="options-list" id="options-container"></div>
 
+          <!-- Footer Desktop -->
           <div class="question-footer">
             <div class="nav-btns">
               <button type="button" class="btn btn-secondary" id="btn-prev">← Sebelumnya</button>
-              <button type="button" class="btn btn-secondary" id="btn-clear">Kosongkan Pilihan</button>
+              <button type="button" class="btn btn-secondary" id="btn-clear">Kosongkan</button>
             </div>
             <button type="button" class="btn btn-success" id="btn-save-next">Simpan & Lanjutkan →</button>
           </div>
         </div>
 
-        <!-- Panel Navigasi Nomor -->
-        <aside class="card">
+        <!-- Backdrop & Panel Navigasi Nomor (Sidebar di Desktop, Drawer di HP) -->
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+        <aside class="card nav-aside" id="nav-aside">
           <div class="nav-panel-title">
-            <span>Navigasi Nomor Soal</span>
-            <span id="nav-progress-pct" style="font-size: 12px; color: var(--muted);">0%</span>
+            <span>Navigasi Soal (1–110)</span>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span id="nav-progress-pct" style="font-size: 12px; color: var(--muted);">0%</span>
+              <button type="button" class="btn btn-secondary" id="btn-close-drawer" style="padding: 4px 10px; font-size: 12px;">Tutup ✕</button>
+            </div>
           </div>
           <div class="legend">
-            <span><i class="dot-green"></i> Sudah Dijawab</span>
+            <span><i class="dot-green"></i> Dijawab</span>
             <span><i class="dot-red"></i> Belum Dijawab</span>
           </div>
 
@@ -819,15 +904,22 @@
           </div>
         </aside>
       </div>
+
+      <!-- Bottom Bar Khusus Mobile -->
+      <div class="mobile-bottom-bar" id="mobile-bottom-bar">
+        <button type="button" class="btn btn-secondary" id="m-btn-prev">← Seb.</button>
+        <button type="button" class="btn btn-primary" style="padding: 11px 6px; font-size: 13px;" id="m-btn-grid">Nomor (0/110)</button>
+        <button type="button" class="btn btn-success" id="m-btn-next">Lanjut →</button>
+      </div>
     </section>
 
     <!-- 3. LAYAR HASIL & PEMBAHASAN -->
     <section id="result-screen">
       <div id="result-banner" class="result-banner pass">
         <div>
-          <h2 id="result-headline">SELAMAT! ANDA MEMENUHI AMBANG BATAS (LULUS PG)</h2>
-          <p id="result-subline" style="font-size: 14px; margin-top: 4px;">Peserta: -</p>
-          <div id="sync-status" class="sync-status-badge">Mengirim hasil ke sistem panitia...</div>
+          <h2 id="result-headline" style="font-size: 18px;">HASIL TRYOUT SKD CPNS 2026</h2>
+          <p id="result-subline" style="font-size: 13.5px; margin-top: 4px;">Peserta: -</p>
+          <div id="sync-status" class="sync-status-badge">Mengirim hasil ke spreadsheet...</div>
         </div>
         <button type="button" class="btn btn-primary" style="width: auto;" id="btn-restart">
           Ulangi Simulasi Baru
@@ -853,19 +945,19 @@
         <div class="score-card">
           <h4>Total Skor SKD</h4>
           <div class="big-num" id="score-total">0</div>
-          <span style="font-size: 12px; color: var(--muted);">Maksimal 550</span>
+          <span style="font-size: 11.5px; color: var(--muted);">Maksimal 550</span>
         </div>
       </div>
 
       <div class="card">
         <div class="review-controls">
-          <h3 style="font-size: 17px; color: var(--primary-dark);">Pembahasan Lengkap (No. 1 – 110)</h3>
+          <h3 style="font-size: 16px; color: var(--primary-dark);">Pembahasan Lengkap (No. 1 – 110)</h3>
           <div class="filter-tabs">
-            <button type="button" class="tab-btn active" data-filter="ALL">Semua (110)</button>
-            <button type="button" class="tab-btn" data-filter="TWK">TWK (1–30)</button>
-            <button type="button" class="tab-btn" data-filter="TIU">TIU (31–65)</button>
-            <button type="button" class="tab-btn" data-filter="TKP">TKP (66–110)</button>
-            <button type="button" class="tab-btn" data-filter="WRONG">Salah / Belum Maksimal</button>
+            <button type="button" class="tab-btn active" data-filter="ALL">Semua</button>
+            <button type="button" class="tab-btn" data-filter="TWK">TWK</button>
+            <button type="button" class="tab-btn" data-filter="TIU">TIU</button>
+            <button type="button" class="tab-btn" data-filter="TKP">TKP</button>
+            <button type="button" class="tab-btn" data-filter="WRONG">Salah / Belum Maks.</button>
           </div>
         </div>
         <div id="review-list"></div>
@@ -878,8 +970,8 @@
     // 1. KONFIGURASI SISTEM & WEB APP GOOGLE APPS SCRIPT
     // =========================================================================
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz7EnVRTEH2rld94-KE6dnlQKheYMe1uaJG1tZWvGAiz0IYJqJF8WryD43_d9-3xNfLXw/exec";
-    const STORAGE_KEY = "cat_skd_cpns_2026_active_session_v1";
-    const EXAM_DURATION_SECONDS = 100 * 60; // 100 Menit (6000 detik)
+    const STORAGE_KEY = "cat_skd_cpns_2026_active_session_v2";
+    const EXAM_DURATION_SECONDS = 100 * 60; // 100 Menit
 
     // =========================================================================
     // 2. BANK SOAL SKD CPNS 2026 (110 SOAL: 30 TWK, 35 TIU, 45 TKP)
@@ -969,13 +1061,7 @@
       {
         sub: "Verbal — Analogi",
         q: "KOMPAS : ARAH = KALENDER : ...",
-        opts: [
-          "Angka",
-          "Waktu",
-          "Kertas",
-          "Libur",
-          "Dinding"
-        ],
+        opts: ["Angka", "Waktu", "Kertas", "Libur", "Dinding"],
         ans: 1,
         exp: "Kompas adalah alat penunjuk arah, sedangkan kalender adalah alat penunjuk waktu."
       },
@@ -995,39 +1081,21 @@
       {
         sub: "Numerik — Deret Angka",
         q: "Perhatikan barisan bilangan berikut: 4, 7, 13, 25, 49, ...",
-        opts: [
-          "85",
-          "91",
-          "97",
-          "98",
-          "101"
-        ],
+        opts: ["85", "91", "97", "98", "101"],
         ans: 2,
-        exp: "Pola selisih antarbilangan adalah +3, +6, +12, +24 (selalu dikali 2). Maka suku berikutnya adalah 49 + 48 = 97 (atau pola 2n - 1)."
+        exp: "Pola selisih antarbilangan adalah +3, +6, +12, +24 (selalu dikali 2). Maka suku berikutnya adalah 49 + 48 = 97."
       },
       {
         sub: "Numerik — Perbandingan Kuantitatif",
         q: "Sebuah tim pengolah data yang terdiri atas 6 orang mampu menyelesaikan pembersihan mikrodata survei dalam waktu 15 hari. Jika kepala unit ingin pekerjaan tersebut selesai dalam 9 hari, berapa banyak tambahan personel yang dibutuhkan dengan kemampuan kerja yang sama?",
-        opts: [
-          "3 orang",
-          "4 orang",
-          "5 orang",
-          "6 orang",
-          "10 orang"
-        ],
+        opts: ["3 orang", "4 orang", "5 orang", "6 orang", "10 orang"],
         ans: 1,
-        exp: "Perbandingan berbalik nilai: 6 × 15 = P × 9 → P = 90 / 9 = 10 orang total. Tambahan personel yang diperlukan = 10 - 6 = 4 orang."
+        exp: "Perbandingan berbalik nilai: 6 × 15 = P × 9 → P = 90 / 9 = 10 orang total. Tambahan personel = 10 - 6 = 4 orang."
       },
       {
         sub: "Numerik — Aritmetika Sosial",
         q: "Harga sebuah buku referensi statistik setelah mendapat diskon 20% adalah Rp144.000,00. Berapakah harga awal buku tersebut sebelum diskon?",
-        opts: [
-          "Rp164.000,00",
-          "Rp172.800,00",
-          "Rp175.000,00",
-          "Rp180.000,00",
-          "Rp185.000,00"
-        ],
+        opts: ["Rp164.000,00", "Rp172.800,00", "Rp175.000,00", "Rp180.000,00", "Rp185.000,00"],
         ans: 3,
         exp: "Harga setelah diskon 20% = 80% dari harga awal. Harga awal = 144.000 / 0,8 = Rp180.000,00."
       },
@@ -1055,20 +1123,14 @@
           "Lingkaran hitam penuh dengan persegi putih di dalamnya"
         ],
         ans: 1,
-        exp: "Pola perubahan: bangun luar yang semula berwarna putih berubah menjadi hitam penuh, sedangkan bangun kecil di bagian dalam berubah warna sebaliknya (dari hitam menjadi putih) tanpa mengubah bentuk."
+        exp: "Pola perubahan: bangun luar yang semula berwarna putih berubah menjadi hitam penuh, sedangkan bangun kecil di bagian dalam berubah warna sebaliknya (dari hitam menjadi putih)."
       },
       {
         sub: "Verbal — Penalaran Analitis",
         q: "Lima peserta rapat (A, B, C, D, dan E) duduk berderet pada satu baris kursi. C duduk tepat di tengah. A duduk di ujung kiri. D duduk bersebelahan dengan A. Jika E tidak duduk di ujung kanan, siapakah yang duduk di antara C dan B?",
-        opts: [
-          "A",
-          "D",
-          "E",
-          "Tidak ada (C dan B bersebelahan)",
-          "A dan D"
-        ],
+        opts: ["A", "D", "E", "Tidak ada (C dan B bersebelahan)", "A dan D"],
         ans: 2,
-        exp: "Urutan 5 kursi (1-2-3-4-5): Kursi 3 = C. Kursi 1 = A. Karena D bersebelahan dengan A, maka Kursi 2 = D. Tersisa kursi 4 dan 5 untuk B dan E. Karena E bukan di ujung kanan (kursi 5), maka Kursi 4 = E dan Kursi 5 = B. Urutan lengkap: A - D - C - E - B. Jadi yang duduk di antara C dan B adalah E."
+        exp: "Urutan lengkap: A - D - C - E - B. Jadi yang duduk di antara C dan B adalah E."
       }
     ];
 
@@ -1084,7 +1146,7 @@
           "Menutup sementara loket antrean selama 15 menit untuk mendampingi warga tersebut"
         ],
         weights: [2, 5, 3, 1, 4],
-        exp: "Pelayanan publik yang prima mengutamakan responsivitas dan empati kepada kelompok rentan (lansia) tanpa mengorbankan kelancaran pelayanan bagi pengguna layanan lainnya (Skor 5 pada opsi B)."
+        exp: "Pelayanan publik yang prima mengutamakan responsivitas dan empati kepada kelompok rentan (lansia) tanpa mengorbankan kelancaran pelayanan lainnya (Skor 5 pada opsi B)."
       },
       {
         sub: "Jejaring Kerja",
@@ -1097,7 +1159,7 @@
           "Menunda integrasi data hingga tahun anggaran berikutnya sampai seluruh dinas memiliki sistem yang sama"
         ],
         weights: [2, 5, 3, 1, 4],
-        exp: "Jejaring kerja dan kolaborasi efektif dibangun melalui komunikasi terbuka, menyelaraskan kepentingan bersama, dan menyepakati standar kerja yang inklusif (Skor 5 pada opsi B)."
+        exp: "Jejaring kerja efektif dibangun melalui komunikasi terbuka dan penyepakatan standar kerja bersama (Skor 5 pada opsi B)."
       },
       {
         sub: "Sosial Budaya",
@@ -1110,7 +1172,7 @@
           "Mengisi data perkiraan sendiri berdasarkan data tahun lalu agar laporan harian tetap terisi"
         ],
         weights: [2, 5, 3, 1, 4],
-        exp: "Kepekaan sosial budaya menuntut ASN menghormati kearifan lokal sekaligus adaptif dalam mengatur strategi kerja agar target tetap tercapai secara harmonis (Skor 5 pada opsi B)."
+        exp: "Kepekaan sosial budaya menuntut ASN menghormati kearifan lokal sekaligus adaptif dalam mengatur jadwal kerja (Skor 5 pada opsi B)."
       },
       {
         sub: "Teknologi Informasi & Komunikasi",
@@ -1123,7 +1185,7 @@
           "Menyarankan rekan senior untuk mengikuti kursus komputer di luar jam kantor dengan biaya sendiri"
         ],
         weights: [2, 5, 3, 1, 4],
-        exp: "Pemanfaatan TIK dalam organisasi perlu disertai berbagi pengetahuan (knowledge sharing) dan pendampingan rekan kerja agar seluruh tim mampu beradaptasi (Skor 5 pada opsi B)."
+        exp: "Pemanfaatan TIK perlu disertai pendampingan rekan kerja agar seluruh tim beradaptasi (Skor 5 pada opsi B)."
       },
       {
         sub: "Profesionalisme",
@@ -1136,7 +1198,7 @@
           "Meminta rekan lain menandatangani laporan tersebut agar Anda tidak menanggung risiko kesalahan"
         ],
         weights: [1, 5, 2, 3, 1],
-        exp: "Profesionalisme tercermin dari tanggung jawab penuh atas kualitas dan akurasi hasil kerja serta kecepatan melakukan koreksi sebelum batas waktu (Skor 5 pada opsi B)."
+        exp: "Profesionalisme tercermin dari tanggung jawab penuh atas akurasi hasil kerja sebelum batas waktu (Skor 5 pada opsi B)."
       },
       {
         sub: "Anti Radikalisme",
@@ -1149,59 +1211,24 @@
           "Menyerang pribadi pengirim tautan dengan kata-kata kasar di dalam grup"
         ],
         weights: [3, 5, 1, 2, 2],
-        exp: "Sikap anti radikalisme menuntut ketegasan dalam menangkal penyebaran paham yang bertentangan dengan Pancasila secara edukatif, objektif, dan tidak provokatif (Skor 5 pada opsi B)."
+        exp: "Sikap anti radikalisme menuntut ketegasan edukatif dalam meluruskan paham yang bertentangan dengan Pancasila (Skor 5 pada opsi B)."
       }
     ];
 
-    // Membangun tepat 110 soal (No 1-30 TWK, No 31-65 TIU, No 66-110 TKP)
     function buildQuestionBank() {
       const bank = [];
-
-      // 30 Soal TWK
       for (let i = 0; i < 30; i++) {
         const src = baseTWK[i % baseTWK.length];
-        bank.push({
-          no: i + 1,
-          cat: "TWK",
-          sub: src.sub,
-          q: src.q,
-          svg: src.svg || null,
-          opts: [...src.opts],
-          ans: src.ans,
-          exp: src.exp
-        });
+        bank.push({ no: i + 1, cat: "TWK", sub: src.sub, q: src.q, svg: src.svg || null, opts: [...src.opts], ans: src.ans, exp: src.exp });
       }
-
-      // 35 Soal TIU
       for (let i = 0; i < 35; i++) {
         const src = baseTIU[i % baseTIU.length];
-        bank.push({
-          no: 30 + i + 1,
-          cat: "TIU",
-          sub: src.sub,
-          q: src.q,
-          svg: src.svg || null,
-          opts: [...src.opts],
-          ans: src.ans,
-          exp: src.exp
-        });
+        bank.push({ no: 30 + i + 1, cat: "TIU", sub: src.sub, q: src.q, svg: src.svg || null, opts: [...src.opts], ans: src.ans, exp: src.exp });
       }
-
-      // 45 Soal TKP
       for (let i = 0; i < 45; i++) {
         const src = baseTKP[i % baseTKP.length];
-        bank.push({
-          no: 65 + i + 1,
-          cat: "TKP",
-          sub: src.sub,
-          q: src.q,
-          svg: null,
-          opts: [...src.opts],
-          weights: [...src.weights],
-          exp: src.exp
-        });
+        bank.push({ no: 65 + i + 1, cat: "TKP", sub: src.sub, q: src.q, svg: null, opts: [...src.opts], weights: [...src.weights], exp: src.exp });
       }
-
       return bank;
     }
 
@@ -1211,37 +1238,27 @@
     // 3. STATE APLIKASI & AUTO-SAVE LOCALSTORAGE (ANTI-REFRESH)
     // =========================================================================
     let state = {
-      status: "IDLE", // IDLE | RUNNING | FINISHED
+      status: "IDLE",
       participant: { name: "", id: "", formasi: "" },
       currentIndex: 0,
-      answers: {}, // { [no]: optionIndex (0..4) }
+      answers: {},
       endTime: null
     };
 
     let timerInterval = null;
-    let lastResultSummary = null;
 
     function saveSessionToLocal() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        const pill = document.getElementById("autosave-indicator");
-        if (state.status === "RUNNING") {
-          pill.style.display = "inline-flex";
-        } else {
-          pill.style.display = "none";
-        }
-      } catch (e) {
-        console.warn("Gagal menyimpan sesi ke localStorage:", e);
-      }
+        document.getElementById("autosave-indicator").style.display = state.status === "RUNNING" ? "inline-flex" : "none";
+      } catch (e) {}
     }
 
     function clearLocalSession() {
       try {
         localStorage.removeItem(STORAGE_KEY);
         document.getElementById("autosave-indicator").style.display = "none";
-      } catch (e) {
-        console.warn("Gagal menghapus sesi lokal:", e);
-      }
+      } catch (e) {}
     }
 
     function restoreSessionOnLoad() {
@@ -1258,12 +1275,9 @@
             enterExamUI();
           }
         }
-      } catch (e) {
-        console.warn("Gagal memulihkan sesi:", e);
-      }
+      } catch (e) {}
     }
 
-    // Proteksi saat peserta mencoba menutup atau me-refresh tab saat ujian berlangsung
     window.addEventListener("beforeunload", function (e) {
       if (state.status === "RUNNING") {
         saveSessionToLocal();
@@ -1273,14 +1287,13 @@
     });
 
     // =========================================================================
-    // 4. LOGIKA MULAI UJIAN & RENDER SOAL
+    // 4. LOGIKA MULAI UJIAN, NAVIGASI & DRAWER MOBILE
     // =========================================================================
     document.getElementById("start-form").addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("participant-name").value.trim();
       const id = document.getElementById("participant-id").value.trim() || "-";
       const formasi = document.getElementById("participant-formasi").value.trim() || "Umum";
-
       if (!name) return;
 
       state = {
@@ -1303,7 +1316,6 @@
       document.getElementById("autosave-indicator").style.display = "inline-flex";
 
       document.getElementById("disp-name").textContent = state.participant.name;
-      document.getElementById("disp-id").textContent = state.participant.id;
       document.getElementById("disp-formasi").textContent = state.participant.formasi;
 
       renderNumberGrid();
@@ -1311,6 +1323,20 @@
       updateStats();
       startTimer();
     }
+
+    function openMobileDrawer() {
+      document.getElementById("nav-aside").classList.add("open");
+      document.getElementById("drawer-backdrop").classList.add("open");
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById("nav-aside").classList.remove("open");
+      document.getElementById("drawer-backdrop").classList.remove("open");
+    }
+
+    document.getElementById("m-btn-grid").addEventListener("click", openMobileDrawer);
+    document.getElementById("btn-close-drawer").addEventListener("click", closeMobileDrawer);
+    document.getElementById("drawer-backdrop").addEventListener("click", closeMobileDrawer);
 
     function startTimer() {
       if (timerInterval) clearInterval(timerInterval);
@@ -1323,11 +1349,7 @@
         const secs = String(remaining % 60).padStart(2, "0");
         timerEl.textContent = `${hrs}:${mins}:${secs}`;
 
-        if (remaining <= 300) {
-          timerEl.classList.add("warning");
-        } else {
-          timerEl.classList.remove("warning");
-        }
+        timerEl.classList.toggle("warning", remaining <= 300);
 
         if (remaining <= 0) {
           clearInterval(timerInterval);
@@ -1352,6 +1374,7 @@
           state.currentIndex = idx;
           saveSessionToLocal();
           renderQuestion(idx);
+          closeMobileDrawer();
         });
         grid.appendChild(btn);
       });
@@ -1362,15 +1385,14 @@
       QUESTIONS.forEach((item, idx) => {
         const btn = document.getElementById(`nav-btn-${idx}`);
         if (!btn) return;
-        const isAnswered = state.answers[item.no] !== undefined;
-        btn.classList.toggle("answered", isAnswered);
+        btn.classList.toggle("answered", state.answers[item.no] !== undefined);
         btn.classList.toggle("active", idx === state.currentIndex);
       });
     }
 
     function renderQuestion(index) {
       const item = QUESTIONS[index];
-      document.getElementById("q-title").textContent = `Soal No. ${item.no} dari 110`;
+      document.getElementById("q-title").textContent = `Soal No. ${item.no} / 110`;
       document.getElementById("q-category").textContent = `${item.cat} — ${item.sub}`;
       document.getElementById("q-text").textContent = item.q;
 
@@ -1405,6 +1427,7 @@
       });
 
       document.getElementById("btn-prev").disabled = index === 0;
+      document.getElementById("m-btn-prev").disabled = index === 0;
       syncGridStyles();
     }
 
@@ -1416,24 +1439,34 @@
       document.getElementById("count-answered").textContent = `Dijawab: ${answeredCount}`;
       document.getElementById("count-unanswered").textContent = `Belum: ${unansweredCount}`;
       document.getElementById("nav-progress-pct").textContent = `${pct}%`;
+      document.getElementById("m-btn-grid").textContent = `Nomor (${answeredCount}/110)`;
     }
 
-    document.getElementById("btn-prev").addEventListener("click", () => {
+    function goPrev() {
       if (state.currentIndex > 0) {
         state.currentIndex--;
         saveSessionToLocal();
         renderQuestion(state.currentIndex);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
-    });
+    }
 
-    document.getElementById("btn-save-next").addEventListener("click", () => {
+    function goNext() {
       saveSessionToLocal();
       if (state.currentIndex < QUESTIONS.length - 1) {
         state.currentIndex++;
         saveSessionToLocal();
         renderQuestion(state.currentIndex);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        openMobileDrawer();
       }
-    });
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", goPrev);
+    document.getElementById("m-btn-prev").addEventListener("click", goPrev);
+    document.getElementById("btn-save-next").addEventListener("click", goNext);
+    document.getElementById("m-btn-next").addEventListener("click", goNext);
 
     document.getElementById("btn-clear").addEventListener("click", () => {
       const qNo = QUESTIONS[state.currentIndex].no;
@@ -1447,36 +1480,30 @@
       const answeredCount = Object.keys(state.answers).length;
       const unanswered = QUESTIONS.length - answeredCount;
       const msg = unanswered > 0
-        ? `Masih ada ${unanswered} soal yang belum dijawab. Apakah Anda yakin ingin mengakhiri ujian dan mengirim nilai sekarang?`
+        ? `Masih ada ${unanswered} soal belum dijawab. Yakin selesai dan kirim nilai sekarang?`
         : "Seluruh 110 soal telah dijawab. Akhiri ujian dan kirim nilai sekarang?";
 
       if (confirm(msg)) {
+        closeMobileDrawer();
         finishExam(false);
       }
     });
 
     // =========================================================================
-    // 5. PENILAIAN SKOR & PENGIRIMAN OTOMATIS KE GOOGLE SHEETS
+    // 5. PENILAIAN SKOR & PENGIRIMAN KOMPATIBEL MOBILE KE GOOGLE SHEETS
     // =========================================================================
     function finishExam(isAutoTimeout) {
       if (timerInterval) clearInterval(timerInterval);
       state.status = "FINISHED";
 
-      let twk = 0;
-      let tiu = 0;
-      let tkp = 0;
+      let twk = 0, tiu = 0, tkp = 0;
 
       QUESTIONS.forEach((item) => {
         const chosen = state.answers[item.no];
         if (chosen === undefined) return;
-
-        if (item.cat === "TWK") {
-          if (chosen === item.ans) twk += 5;
-        } else if (item.cat === "TIU") {
-          if (chosen === item.ans) tiu += 5;
-        } else if (item.cat === "TKP") {
-          tkp += item.weights[chosen] || 0;
-        }
+        if (item.cat === "TWK" && chosen === item.ans) twk += 5;
+        else if (item.cat === "TIU" && chosen === item.ans) tiu += 5;
+        else if (item.cat === "TKP") tkp += item.weights[chosen] || 0;
       });
 
       const total = twk + tiu + tkp;
@@ -1485,70 +1512,77 @@
       const passTKP = tkp >= 166;
       const passAll = passTWK && passTIU && passTKP;
 
-      lastResultSummary = {
+      const summary = {
         timestamp: new Date().toLocaleString("id-ID"),
         nama: state.participant.name,
         nomor_peserta: state.participant.id,
         formasi: state.participant.formasi,
-        twk,
-        tiu,
-        tkp,
-        total,
+        twk: String(twk),
+        tiu: String(tiu),
+        tkp: String(tkp),
+        total: String(total),
         status: passAll ? "LULUS PG" : "TIDAK LULUS PG"
       };
 
-      // Bersihkan cache sesi aktif setelah selesai
       clearLocalSession();
 
-      // Tampilkan layar hasil
       document.getElementById("exam-screen").style.display = "none";
       document.getElementById("timer-display").style.display = "none";
       document.getElementById("result-screen").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
 
       const banner = document.getElementById("result-banner");
       banner.className = "result-banner " + (passAll ? "pass" : "fail");
       document.getElementById("result-headline").textContent = passAll
-        ? "SELAMAT! ANDA MEMENUHI AMBANG BATAS (LULUS PG)"
-        : "BELUM MEMENUHI AMBANG BATAS (TIDAK LULUS PG)";
+        ? "SELAMAT! LULUS AMBANG BATAS (PG)"
+        : "BELUM MEMENUHI AMBANG BATAS (PG)";
       document.getElementById("result-subline").textContent =
         `Peserta: ${state.participant.name} (${state.participant.id}) • Formasi: ${state.participant.formasi}` +
-        (isAutoTimeout ? " • Waktu Habis Otomatis" : "");
+        (isAutoTimeout ? " • Waktu Habis" : "");
 
       document.getElementById("score-twk").textContent = twk;
-      const elStatusTwk = document.getElementById("status-twk");
-      elStatusTwk.textContent = passTWK ? "LULUS (≥ 65)" : "TIDAK LULUS (< 65)";
-      elStatusTwk.className = "pg-status " + (passTWK ? "pg-pass" : "pg-fail");
+      const elTwk = document.getElementById("status-twk");
+      elTwk.textContent = passTWK ? "LULUS (≥ 65)" : "TIDAK LULUS";
+      elTwk.className = "pg-status " + (passTWK ? "pg-pass" : "pg-fail");
 
       document.getElementById("score-tiu").textContent = tiu;
-      const elStatusTiu = document.getElementById("status-tiu");
-      elStatusTiu.textContent = passTIU ? "LULUS (≥ 80)" : "TIDAK LULUS (< 80)";
-      elStatusTiu.className = "pg-status " + (passTIU ? "pg-pass" : "pg-fail");
+      const elTiu = document.getElementById("status-tiu");
+      elTiu.textContent = passTIU ? "LULUS (≥ 80)" : "TIDAK LULUS";
+      elTiu.className = "pg-status " + (passTIU ? "pg-pass" : "pg-fail");
 
       document.getElementById("score-tkp").textContent = tkp;
-      const elStatusTkp = document.getElementById("status-tkp");
-      elStatusTkp.textContent = passTKP ? "LULUS (≥ 166)" : "TIDAK LULUS (< 166)";
-      elStatusTkp.className = "pg-status " + (passTKP ? "pg-pass" : "pg-fail");
+      const elTkp = document.getElementById("status-tkp");
+      elTkp.textContent = passTKP ? "LULUS (≥ 166)" : "TIDAK LULUS";
+      elTkp.className = "pg-status " + (passTKP ? "pg-pass" : "pg-fail");
 
       document.getElementById("score-total").textContent = total;
 
-      sendScoreToGoogleSheets(lastResultSummary);
+      sendScoreToGoogleSheets(summary);
       renderReview("ALL");
     }
 
     async function sendScoreToGoogleSheets(payload) {
       const syncEl = document.getElementById("sync-status");
-      syncEl.textContent = "Mengirim rekaman nilai ke sistem panitia...";
+      syncEl.textContent = "Mengirim data nilai ke spreadsheet...";
+
+      // Gunakan URLSearchParams (application/x-www-form-urlencoded) agar tidak terblokir CORS/Redirect di HP
+      const formBody = new URLSearchParams(payload);
 
       try {
         await fetch(WEB_APP_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: formBody
         });
-        syncEl.textContent = "✓ Data nilai berhasil direkam ke sistem panitia.";
+        syncEl.textContent = "✓ Nilai terkirim ke sistem panitia.";
       } catch (err) {
-        syncEl.textContent = "⚠ Koneksi terganggu saat mengirim otomatis. Silakan tangkap layar hasil ini.";
+        // Fallback jika fetch terhambat di browser mobile tertentu
+        try {
+          navigator.sendBeacon(WEB_APP_URL, formBody);
+          syncEl.textContent = "✓ Nilai dikirim melalui jalur cadangan.";
+        } catch (e2) {
+          syncEl.textContent = "⚠ Gagal mengirim otomatis. Silakan screenshot layar ini.";
+        }
       }
     }
 
@@ -1569,12 +1603,12 @@
           isCorrectOrMax = chosen === item.ans;
           scoreBadge = isCorrectOrMax
             ? `<span style="color: var(--green);">Benar (+5)</span>`
-            : `<span style="color: var(--red);">Salah / Kosong (0) • Kunci: ${letters[item.ans]}</span>`;
+            : `<span style="color: var(--red);">Salah/Kosong (0) • Kunci: ${letters[item.ans]}</span>`;
         } else {
           const pts = chosen !== undefined ? item.weights[chosen] : 0;
           const maxIdx = item.weights.indexOf(5);
           isCorrectOrMax = pts === 5;
-          scoreBadge = `<span style="color: ${pts === 5 ? "var(--green)" : "var(--amber)"};">Poin Anda: ${pts}/5 • Opsi Poin 5: ${letters[maxIdx]}</span>`;
+          scoreBadge = `<span style="color: ${pts === 5 ? "var(--green)" : "var(--amber)"};">Poin: ${pts}/5 • Opsi 5: ${letters[maxIdx]}</span>`;
         }
 
         if (filter === "TWK" && item.cat !== "TWK") return;
@@ -1590,11 +1624,11 @@
         div.className = "review-item";
         div.innerHTML = `
           <div class="review-meta">
-            <span>No. ${item.no} • ${item.cat} (${item.sub})</span>
+            <span>No. ${item.no} • ${item.cat}</span>
             <span>${scoreBadge}</span>
           </div>
           ${item.svg ? `<div class="figural-box">${item.svg}</div>` : ""}
-          <p style="font-size: 14px; margin-bottom: 8px; color: #0f172a;">${item.q}</p>
+          <p style="font-size: 13.5px; margin-bottom: 8px; color: #0f172a;">${item.q}</p>
           <p style="font-size: 13px; color: #334155;"><strong>Jawaban Anda:</strong> ${chosenText}</p>
           <div class="explanation-box">
             <strong>Pembahasan:</strong> ${item.exp}
@@ -1629,7 +1663,6 @@
       document.getElementById("start-screen").style.display = "block";
     });
 
-    // Jalankan pemeriksaan sesi tersimpan saat halaman dimuat
     restoreSessionOnLoad();
   </script>
 </body>
